@@ -5,14 +5,27 @@
   <title>Quarterly Earnings — Reveal.js</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Ensure parser can find your email -->
+  <meta name="author" content="24f2004065@ds.study.iitm.ac.in">
+  <meta name="contact" content="24f2004065@ds.study.iitm.ac.in">
+
   <!-- Reveal core styles -->
   <link rel="stylesheet" href="https://unpkg.com/reveal.js/dist/reveal.css">
   <link rel="stylesheet" href="https://unpkg.com/reveal.js/dist/theme/black.css" id="theme">
 
-  <!-- Highlight.js styles are loaded by plugin automatically -->
   <style>
-    /* small custom tweak */
-    .email { font-size: 0.9rem; opacity: 0.9; }
+    /* small custom tweaks */
+    .email { font-size: 0.95rem; opacity: 0.95; }
+    /* fixed footer so email is always visible on the page */
+    .slide-footer {
+      position: fixed;
+      right: 12px;
+      bottom: 8px;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      pointer-events: none;
+      background: rgba(0,0,0,0.0);
+    }
   </style>
 </head>
 <body>
@@ -20,17 +33,17 @@
   <div class="reveal">
     <div class="slides">
 
-      <!-- Title slide -->
+      <!-- Title slide (email shown here too) -->
       <section>
         <h1>Q4 2025 Quarterly Earnings</h1>
-        <p class="email">Prepared by: 24f2004065@ds.study.iitm.ac.in</p>
+        <p class="email">Prepared by: <strong>24f2004065@ds.study.iitm.ac.in</strong></p>
         <p>Technical Consultant — Financial Analytics</p>
         <aside class="notes">
           Introduce yourself, mention the stakeholder audience and the objectives of this deck.
         </aside>
       </section>
 
-      <!-- Markdown slide (demonstrates markdown inside a section) -->
+      <!-- Markdown slide -->
       <section data-markdown>
         <textarea data-template>
 ## Executive Summary (Markdown slide)
@@ -48,7 +61,7 @@
         </aside>
       </section>
 
-      <!-- Slide with fragments (animated elements) -->
+      <!-- Fragments -->
       <section>
         <h2>Key Drivers (animated)</h2>
         <ul>
@@ -61,7 +74,7 @@
         </aside>
       </section>
 
-      <!-- Slide with code sample (syntax highlighting) -->
+      <!-- Code sample -->
       <section>
         <h2>Sample: How revenue was computed</h2>
         <pre><code class="language-javascript">
@@ -76,10 +89,10 @@ console.log(netRevenue(100000, 5000, 2000));
         </aside>
       </section>
 
-      <!-- Slide with math (MathJax) -->
+      <!-- Equation -->
       <section>
         <h2>Financial Formula</h2>
-        <p>The basic realized margin % is given by:</p>
+        <p>The realized margin % is:</p>
         <p>\\[
           \text{Realized Margin \%} = \frac{\text{Unit Price} - \text{Unit Cost}}{\text{Unit Price}} \times 100
         \\]</p>
@@ -88,17 +101,15 @@ console.log(netRevenue(100000, 5000, 2000));
         </aside>
       </section>
 
-      <!-- Slide showing how to refresh cache example -->
       <section>
         <h3>Access & Versioning</h3>
         <p>Published at: <code>https://&lt;your-username&gt;.github.io/revealjs-earnings/</code></p>
         <p>If browser is cached, use <code>?v=1</code>, <code>?v=2</code> after updates.</p>
       </section>
 
-      <!-- Closing slide -->
       <section>
         <h2>Thank you</h2>
-        <p>Contact: <span class="email">24f2004065@ds.study.iitm.ac.in</span></p>
+        <p>Contact: <strong>24f2004065@ds.study.iitm.ac.in</strong></p>
         <aside class="notes">
           Offer to send the deck and raw data. Invite Q&A.
         </aside>
@@ -107,7 +118,10 @@ console.log(netRevenue(100000, 5000, 2000));
     </div>
   </div>
 
-  <!-- Import Reveal as ES module and plugins -->
+  <!-- Footer (always visible on the page outside slide canvas) -->
+  <div class="slide-footer">Contact: 24f2004065@ds.study.iitm.ac.in</div>
+
+  <!-- Reveal + plugins -->
   <script type="module">
     import Reveal from 'https://unpkg.com/reveal.js@4/dist/reveal.esm.js';
     import Markdown from 'https://unpkg.com/reveal.js@4/plugin/markdown/markdown.esm.js';
@@ -118,11 +132,9 @@ console.log(netRevenue(100000, 5000, 2000));
     Reveal.initialize({
       hash: true,
       plugins: [ Markdown, Highlight, Notes, Math ],
-      // MathJax URL for math plugin
       math: {
         mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'
-      },
-      // highlight.js options are handled by plugin
+      }
     });
   </script>
 </body>
